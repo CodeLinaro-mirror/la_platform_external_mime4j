@@ -70,7 +70,7 @@ public class ParseException extends MimeException {
     super("Cannot parse field");
     specialConstructor = false;
   }
-
+  
   public ParseException(String message) {
     super(message);
     specialConstructor = false;

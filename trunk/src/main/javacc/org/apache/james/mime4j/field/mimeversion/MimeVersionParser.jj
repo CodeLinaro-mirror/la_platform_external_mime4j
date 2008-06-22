@@ -20,7 +20,7 @@
 options {
   static=false;
   JDK_VERSION = "1.4";
-  OUTPUT_DIRECTORY = "target/generated-sources/javacc";
+  OUTPUT_DIRECTORY = "../../../../../../../../../target/generated-sources/javacc";
 }
 
 PARSER_BEGIN(MimeVersionParser)

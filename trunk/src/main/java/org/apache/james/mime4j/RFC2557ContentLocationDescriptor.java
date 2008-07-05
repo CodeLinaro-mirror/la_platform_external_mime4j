@@ -18,6 +18,10 @@
  */
 package org.apache.james.mime4j;
 
+/**
+ * Describes <a href='http://tools.ietf.org/html/rfc2557'>RFC2557</a>  
+ * <code>Content-Location</code>.
+ */
 public interface RFC2557ContentLocationDescriptor {
 
     /**

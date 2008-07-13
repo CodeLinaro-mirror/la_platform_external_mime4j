@@ -22,7 +22,7 @@ package org.apache.james.mime4j.util;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 
-import org.apache.james.mime4j.ExampleMail;
+import org.apache.james.mime4j.parser.ExampleMail;
 
 import junit.framework.TestCase;
 

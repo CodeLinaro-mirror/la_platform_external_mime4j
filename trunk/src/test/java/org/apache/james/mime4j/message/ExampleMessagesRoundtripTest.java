@@ -19,8 +19,8 @@
 
 package org.apache.james.mime4j.message;
 
+import org.apache.james.mime4j.decoder.CodecUtil;
 import org.apache.james.mime4j.message.Message;
-import org.apache.james.mime4j.util.CodecUtil;
 import org.apache.james.mime4j.util.MessageUtils;
 import org.apache.log4j.BasicConfigurator;
 

@@ -16,12 +16,10 @@
  */
 package org.apache.james.mime4j;
 
-import java.io.IOException;
-
 /**
  * MIME processing exception.
  */
-public class MimeException extends IOException {
+public class MimeException extends Exception {
 
     private static final long serialVersionUID = 8352821278714188542L;
 

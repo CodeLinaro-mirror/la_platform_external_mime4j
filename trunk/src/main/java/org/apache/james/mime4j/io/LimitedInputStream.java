@@ -40,17 +40,20 @@ public class LimitedInputStream extends PositionInputStream {
         }
     }
     
+    @Override
     public int read() throws IOException {
         enforceLimit();
         return super.read();
     }
 
+    @Override
     public int read(byte b[], int off, int len) throws IOException {
         enforceLimit();
         len = Math.min(len, getBytesLeft());
         return super.read(b, off, len);
     }
 
+    @Override
     public long skip(long n) throws IOException {
         enforceLimit();
         n = Math.min(n, getBytesLeft());

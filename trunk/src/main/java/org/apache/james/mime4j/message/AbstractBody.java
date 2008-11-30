@@ -26,7 +26,9 @@ package org.apache.james.mime4j.message;
  *
  * 
  * @version $Id: AbstractBody.java,v 1.2 2004/10/02 12:41:11 ntherning Exp $
+ * @deprecated extend {@link SingleBody} instead
  */
+@Deprecated
 public abstract class AbstractBody implements Body {
     private Entity parent = null;
     

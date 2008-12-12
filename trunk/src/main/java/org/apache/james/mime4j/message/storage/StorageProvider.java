@@ -23,7 +23,8 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * Provides a strategy for storing the contents of an <code>InputStream</code>.
+ * Provides a strategy for storing the contents of an <code>InputStream</code>
+ * or retrieving the content written to an <code>OutputStream</code>.
  */
 public interface StorageProvider {
     /**
@@ -36,4 +37,15 @@ public interface StorageProvider {
      */
     Storage store(InputStream in) throws IOException;
 
+    /**
+     * Creates a {@link StorageOutputStream} where data to be stored can be
+     * written to. Subsequently the user can call
+     * {@link StorageOutputStream#toStorage() toStorage()} on that object to get
+     * a {@link Storage} instance that holds the data that has been written.
+     * 
+     * @return a {@link StorageOutputStream} where data can be written to.
+     * @throws IOException
+     *             if an I/O error occurs.
+     */
+    StorageOutputStream createStorageOutputStream() throws IOException;
 }

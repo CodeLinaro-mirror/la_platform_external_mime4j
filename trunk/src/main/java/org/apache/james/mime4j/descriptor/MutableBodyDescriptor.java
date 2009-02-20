@@ -20,6 +20,8 @@
 
 package org.apache.james.mime4j.descriptor;
 
+import org.apache.james.mime4j.parser.Field;
+
 /**
  * Adds mutator.
  */
@@ -27,9 +29,8 @@ public interface MutableBodyDescriptor extends BodyDescriptor {
 
     /**
      * Adds a field to the body descriptor.
-     * @param pFieldName The fields name.
-     * @param pFieldValue The unparsed fields value.
+     * @param Field the MIME field.
      */
-    void addField(String pFieldName, String pFieldValue);
+    void addField(Field field);
 
 }

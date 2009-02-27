@@ -19,37 +19,58 @@
 
 package org.apache.james.mime4j.parser;
 
+import org.apache.james.mime4j.util.ByteSequence;
+import org.apache.james.mime4j.util.ContentUtil;
+
 /**
  * The basic immutable MIME field.
  */
-public class RawField implements Field {
+class RawField implements Field {
 
-    private final String name;
-    private final String body;
-    private final String raw;
+    private final ByteSequence raw;
+    private int colonIdx;
 
-    public RawField(String name, String body, String raw) {
-        super();
-        this.name = name;
-        this.body = body;
+    private String name;
+    private String body;
+
+    public RawField(ByteSequence raw, int colonIdx) {
         this.raw = raw;
+        this.colonIdx = colonIdx;
     }
 
     public String getName() {
-        return this.name;
+        if (name == null) {
+            name = parseName();
+        }
+
+        return name;
     }
 
     public String getBody() {
-        return this.body;
+        if (body == null) {
+            body = parseBody();
+        }
+
+        return body;
     }
 
-    public String getRaw() {
-        return this.raw;
+    public ByteSequence getRaw() {
+        return raw;
     }
 
     @Override
     public String toString() {
-        return this.raw;
+        return getName() + ':' + getBody();
+    }
+
+    private String parseName() {
+        return ContentUtil.decode(raw, 0, colonIdx);
+    }
+
+    private String parseBody() {
+        int offset = colonIdx + 1;
+        int length = raw.length() - offset;
+        return ContentUtil.decode(raw, offset, length);
     }
 
 }

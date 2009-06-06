@@ -31,8 +31,7 @@ public class MimeIOException extends IOException {
     /**
      * Creates a new MimeIOException from the specified detail message.
      * 
-     * @param message
-     *            detail message.
+     * @param message detail message.
      */
     public MimeIOException(String message) {
         this(new MimeException(message));
@@ -41,12 +40,11 @@ public class MimeIOException extends IOException {
     /**
      * Constructs an IO exception based on {@link MimeException}.
      * 
-     * @param cause
-     *            the cause.
+     * @param cause the cause.
      */
     public MimeIOException(MimeException cause) {
-        super(cause.getMessage());
-        initCause(cause);
+        super(cause == null ? null : cause.getMessage());
+		initCause(cause);
     }
 
 }

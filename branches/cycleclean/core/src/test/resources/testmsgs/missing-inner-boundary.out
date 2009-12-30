@@ -12,9 +12,6 @@ Content-Type: multipart/alternative; boundary="inner-boundary"
 
 AAA
 
---inner-boundary
-
-
 --inner-boundary--
 
 --outer-boundary--

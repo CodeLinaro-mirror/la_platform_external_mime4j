@@ -21,9 +21,7 @@ package org.apache.james.mime4j.dom;
 
 import java.io.IOException;
 import java.io.OutputStream;
-import java.util.Arrays;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.Date;
 import java.util.TimeZone;
 
@@ -31,27 +29,18 @@ import org.apache.james.mime4j.dom.address.Address;
 import org.apache.james.mime4j.dom.address.AddressList;
 import org.apache.james.mime4j.dom.address.Mailbox;
 import org.apache.james.mime4j.dom.address.MailboxList;
-import org.apache.james.mime4j.dom.field.AddressListField;
-import org.apache.james.mime4j.dom.field.DateTimeField;
-import org.apache.james.mime4j.dom.field.Field;
-import org.apache.james.mime4j.dom.field.FieldName;
-import org.apache.james.mime4j.dom.field.MailboxField;
-import org.apache.james.mime4j.dom.field.MailboxListField;
-import org.apache.james.mime4j.dom.field.UnstructuredField;
 
-public abstract class Message extends Entity implements Body {
+public interface Message extends Entity, Body {
 
     /**
-     * Write the content to the given output stream using the
-     * {@link org.apache.james.mime4j.message.MessageWriter#DEFAULT default} message writer.
+     * Write the content to the given output stream.
      * 
      * @param out
      *            the output stream to write to.
      * @throws IOException
      *             in case of an I/O error
-     * @see org.apache.james.mime4j.message.MessageWriter
      */
-    public abstract void writeTo(OutputStream out) throws IOException;
+    void writeTo(OutputStream out) throws IOException;
 
     /**
      * Returns the value of the <i>Message-ID</i> header field of this message
@@ -59,13 +48,7 @@ public abstract class Message extends Entity implements Body {
      * 
      * @return the identifier of this message.
      */
-    public String getMessageId() {
-        Field field = obtainField(FieldName.MESSAGE_ID);
-        if (field == null)
-            return null;
-
-        return field.getBody();
-    }
+    String getMessageId();
 
     /**
      * Creates and sets a new <i>Message-ID</i> header field for this message.
@@ -76,13 +59,7 @@ public abstract class Message extends Entity implements Body {
      *            host name to be included in the identifier or
      *            <code>null</code> if no host name should be included.
      */
-    public void createMessageId(String hostname) {
-        Header header = obtainHeader();
-
-        header.setField(newMessageId(hostname));
-    }
-
-    protected abstract Field newMessageId(String hostname);
+    void createMessageId(String hostname);
 
     /**
      * Returns the (decoded) value of the <i>Subject</i> header field of this
@@ -90,13 +67,7 @@ public abstract class Message extends Entity implements Body {
      * 
      * @return the subject of this message.
      */
-    public String getSubject() {
-        UnstructuredField field = obtainField(FieldName.SUBJECT);
-        if (field == null)
-            return null;
-
-        return field.getValue();
-    }
+    String getSubject();
 
     /**
      * Sets the <i>Subject</i> header field for this message. The specified
@@ -108,15 +79,7 @@ public abstract class Message extends Entity implements Body {
      *            subject to set or <code>null</code> to remove the subject
      *            header field.
      */
-    public void setSubject(String subject) {
-        Header header = obtainHeader();
-
-        if (subject == null) {
-            header.removeFields(FieldName.SUBJECT);
-        } else {
-            header.setField(newSubject(subject));
-        }
-    }
+    void setSubject(String subject);
 
     /**
      * Returns the value of the <i>Date</i> header field of this message as
@@ -124,13 +87,7 @@ public abstract class Message extends Entity implements Body {
      * 
      * @return the date of this message.
      */
-    public Date getDate() {
-        DateTimeField dateField = obtainField(FieldName.DATE);
-        if (dateField == null)
-            return null;
-
-        return dateField.getDate();
-    }
+    Date getDate();
 
     /**
      * Sets the <i>Date</i> header field for this message. This method uses the
@@ -141,9 +98,7 @@ public abstract class Message extends Entity implements Body {
      *            date to set or <code>null</code> to remove the date header
      *            field.
      */
-    public void setDate(Date date) {
-        setDate(date, null);
-    }
+    void setDate(Date date);
 
     /**
      * Sets the <i>Date</i> header field for this message. The specified
@@ -156,15 +111,7 @@ public abstract class Message extends Entity implements Body {
      * @param zone
      *            a time zone.
      */
-    public void setDate(Date date, TimeZone zone) {
-        Header header = obtainHeader();
-
-        if (date == null) {
-            header.removeFields(FieldName.DATE);
-        } else {
-            header.setField(newDate(date, zone));
-        }
-    }
+    void setDate(Date date, TimeZone zone);
 
     /**
      * Returns the value of the <i>Sender</i> header field of this message as
@@ -173,9 +120,7 @@ public abstract class Message extends Entity implements Body {
      * 
      * @return the sender of this message.
      */
-    public Mailbox getSender() {
-        return getMailbox(FieldName.SENDER);
-    }
+    Mailbox getSender();
 
     /**
      * Sets the <i>Sender</i> header field of this message to the specified
@@ -185,9 +130,7 @@ public abstract class Message extends Entity implements Body {
      *            address to set or <code>null</code> to remove the header
      *            field.
      */
-    public void setSender(Mailbox sender) {
-        setMailbox(FieldName.SENDER, sender);
-    }
+    void setSender(Mailbox sender);
 
     /**
      * Returns the value of the <i>From</i> header field of this message as
@@ -196,9 +139,7 @@ public abstract class Message extends Entity implements Body {
      * 
      * @return value of the from field of this message.
      */
-    public MailboxList getFrom() {
-        return getMailboxList(FieldName.FROM);
-    }
+    MailboxList getFrom();
 
     /**
      * Sets the <i>From</i> header field of this message to the specified
@@ -208,9 +149,7 @@ public abstract class Message extends Entity implements Body {
      *            address to set or <code>null</code> to remove the header
      *            field.
      */
-    public void setFrom(Mailbox from) {
-        setMailboxList(FieldName.FROM, from);
-    }
+    void setFrom(Mailbox from);
 
     /**
      * Sets the <i>From</i> header field of this message to the specified
@@ -220,9 +159,7 @@ public abstract class Message extends Entity implements Body {
      *            addresses to set or <code>null</code> or no arguments to
      *            remove the header field.
      */
-    public void setFrom(Mailbox... from) {
-        setMailboxList(FieldName.FROM, from);
-    }
+    void setFrom(Mailbox... from);
 
     /**
      * Sets the <i>From</i> header field of this message to the specified
@@ -232,9 +169,7 @@ public abstract class Message extends Entity implements Body {
      *            addresses to set or <code>null</code> or an empty collection
      *            to remove the header field.
      */
-    public void setFrom(Collection<Mailbox> from) {
-        setMailboxList(FieldName.FROM, from);
-    }
+    void setFrom(Collection<Mailbox> from);
 
     /**
      * Returns the value of the <i>To</i> header field of this message as
@@ -243,9 +178,7 @@ public abstract class Message extends Entity implements Body {
      * 
      * @return value of the to field of this message.
      */
-    public AddressList getTo() {
-        return getAddressList(FieldName.TO);
-    }
+    AddressList getTo();
 
     /**
      * Sets the <i>To</i> header field of this message to the specified
@@ -255,9 +188,7 @@ public abstract class Message extends Entity implements Body {
      *            address to set or <code>null</code> to remove the header
      *            field.
      */
-    public void setTo(Address to) {
-        setAddressList(FieldName.TO, to);
-    }
+    void setTo(Address to);
 
     /**
      * Sets the <i>To</i> header field of this message to the specified
@@ -267,9 +198,7 @@ public abstract class Message extends Entity implements Body {
      *            addresses to set or <code>null</code> or no arguments to
      *            remove the header field.
      */
-    public void setTo(Address... to) {
-        setAddressList(FieldName.TO, to);
-    }
+    void setTo(Address... to);
 
     /**
      * Sets the <i>To</i> header field of this message to the specified
@@ -279,9 +208,7 @@ public abstract class Message extends Entity implements Body {
      *            addresses to set or <code>null</code> or an empty collection
      *            to remove the header field.
      */
-    public void setTo(Collection<Address> to) {
-        setAddressList(FieldName.TO, to);
-    }
+    void setTo(Collection<Address> to);
 
     /**
      * Returns the value of the <i>Cc</i> header field of this message as
@@ -290,9 +217,7 @@ public abstract class Message extends Entity implements Body {
      * 
      * @return value of the cc field of this message.
      */
-    public AddressList getCc() {
-        return getAddressList(FieldName.CC);
-    }
+    AddressList getCc();
 
     /**
      * Sets the <i>Cc</i> header field of this message to the specified
@@ -302,9 +227,7 @@ public abstract class Message extends Entity implements Body {
      *            address to set or <code>null</code> to remove the header
      *            field.
      */
-    public void setCc(Address cc) {
-        setAddressList(FieldName.CC, cc);
-    }
+    void setCc(Address cc);
 
     /**
      * Sets the <i>Cc</i> header field of this message to the specified
@@ -314,9 +237,7 @@ public abstract class Message extends Entity implements Body {
      *            addresses to set or <code>null</code> or no arguments to
      *            remove the header field.
      */
-    public void setCc(Address... cc) {
-        setAddressList(FieldName.CC, cc);
-    }
+    void setCc(Address... cc);
 
     /**
      * Sets the <i>Cc</i> header field of this message to the specified
@@ -326,9 +247,7 @@ public abstract class Message extends Entity implements Body {
      *            addresses to set or <code>null</code> or an empty collection
      *            to remove the header field.
      */
-    public void setCc(Collection<Address> cc) {
-        setAddressList(FieldName.CC, cc);
-    }
+    void setCc(Collection<Address> cc);
 
     /**
      * Returns the value of the <i>Bcc</i> header field of this message as
@@ -337,9 +256,7 @@ public abstract class Message extends Entity implements Body {
      * 
      * @return value of the bcc field of this message.
      */
-    public AddressList getBcc() {
-        return getAddressList(FieldName.BCC);
-    }
+    AddressList getBcc();
 
     /**
      * Sets the <i>Bcc</i> header field of this message to the specified
@@ -349,9 +266,7 @@ public abstract class Message extends Entity implements Body {
      *            address to set or <code>null</code> to remove the header
      *            field.
      */
-    public void setBcc(Address bcc) {
-        setAddressList(FieldName.BCC, bcc);
-    }
+    void setBcc(Address bcc);
 
     /**
      * Sets the <i>Bcc</i> header field of this message to the specified
@@ -361,9 +276,7 @@ public abstract class Message extends Entity implements Body {
      *            addresses to set or <code>null</code> or no arguments to
      *            remove the header field.
      */
-    public void setBcc(Address... bcc) {
-        setAddressList(FieldName.BCC, bcc);
-    }
+    void setBcc(Address... bcc);
 
     /**
      * Sets the <i>Bcc</i> header field of this message to the specified
@@ -373,9 +286,7 @@ public abstract class Message extends Entity implements Body {
      *            addresses to set or <code>null</code> or an empty collection
      *            to remove the header field.
      */
-    public void setBcc(Collection<Address> bcc) {
-        setAddressList(FieldName.BCC, bcc);
-    }
+    void setBcc(Collection<Address> bcc);
 
     /**
      * Returns the value of the <i>Reply-To</i> header field of this message as
@@ -384,9 +295,7 @@ public abstract class Message extends Entity implements Body {
      * 
      * @return value of the reply to field of this message.
      */
-    public AddressList getReplyTo() {
-        return getAddressList(FieldName.REPLY_TO);
-    }
+    AddressList getReplyTo();
 
     /**
      * Sets the <i>Reply-To</i> header field of this message to the specified
@@ -396,9 +305,7 @@ public abstract class Message extends Entity implements Body {
      *            address to set or <code>null</code> to remove the header
      *            field.
      */
-    public void setReplyTo(Address replyTo) {
-        setAddressList(FieldName.REPLY_TO, replyTo);
-    }
+    void setReplyTo(Address replyTo);
 
     /**
      * Sets the <i>Reply-To</i> header field of this message to the specified
@@ -408,9 +315,7 @@ public abstract class Message extends Entity implements Body {
      *            addresses to set or <code>null</code> or no arguments to
      *            remove the header field.
      */
-    public void setReplyTo(Address... replyTo) {
-        setAddressList(FieldName.REPLY_TO, replyTo);
-    }
+    void setReplyTo(Address... replyTo);
 
     /**
      * Sets the <i>Reply-To</i> header field of this message to the specified
@@ -420,93 +325,6 @@ public abstract class Message extends Entity implements Body {
      *            addresses to set or <code>null</code> or an empty collection
      *            to remove the header field.
      */
-    public void setReplyTo(Collection<Address> replyTo) {
-        setAddressList(FieldName.REPLY_TO, replyTo);
-    }
+    void setReplyTo(Collection<Address> replyTo);
 
-    private Mailbox getMailbox(String fieldName) {
-        MailboxField field = obtainField(fieldName);
-        if (field == null)
-            return null;
-
-        return field.getMailbox();
-    }
-
-    private void setMailbox(String fieldName, Mailbox mailbox) {
-        Header header = obtainHeader();
-
-        if (mailbox == null) {
-            header.removeFields(fieldName);
-        } else {
-            header.setField(newMailbox(fieldName, mailbox));
-        }
-    }
-
-    private MailboxList getMailboxList(String fieldName) {
-        MailboxListField field = obtainField(fieldName);
-        if (field == null)
-            return null;
-
-        return field.getMailboxList();
-    }
-
-    private void setMailboxList(String fieldName, Mailbox mailbox) {
-        setMailboxList(fieldName, mailbox == null ? null : Collections
-                .singleton(mailbox));
-    }
-
-    private void setMailboxList(String fieldName, Mailbox... mailboxes) {
-        setMailboxList(fieldName, mailboxes == null ? null : Arrays
-                .asList(mailboxes));
-    }
-
-    private void setMailboxList(String fieldName, Collection<Mailbox> mailboxes) {
-        Header header = obtainHeader();
-
-        if (mailboxes == null || mailboxes.isEmpty()) {
-            header.removeFields(fieldName);
-        } else {
-            header.setField(newMailboxList(fieldName, mailboxes));
-        }
-    }
-
-    private AddressList getAddressList(String fieldName) {
-        AddressListField field = obtainField(fieldName);
-        if (field == null)
-            return null;
-
-        return field.getAddressList();
-    }
-
-    private void setAddressList(String fieldName, Address address) {
-        setAddressList(fieldName, address == null ? null : Collections
-                .singleton(address));
-    }
-
-    private void setAddressList(String fieldName, Address... addresses) {
-        setAddressList(fieldName, addresses == null ? null : Arrays
-                .asList(addresses));
-    }
-
-    private void setAddressList(String fieldName, Collection<Address> addresses) {
-        Header header = obtainHeader();
-
-        if (addresses == null || addresses.isEmpty()) {
-            header.removeFields(fieldName);
-        } else {
-            header.setField(newAddressList(fieldName, addresses));
-        }
-    }
-
-    protected abstract AddressListField newAddressList(String fieldName, Collection<Address> addresses);
-
-    protected abstract UnstructuredField newSubject(String subject);
-
-    protected abstract DateTimeField newDate(Date date, TimeZone zone);
-
-    protected abstract MailboxField newMailbox(String fieldName, Mailbox mailbox);
-
-    protected abstract MailboxListField newMailboxList(String fieldName, Collection<Mailbox> mailboxes);
-
-    
 }

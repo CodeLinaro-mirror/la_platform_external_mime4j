@@ -19,9 +19,6 @@
 
 package org.apache.james.mime4j.dom.field;
 
-import java.io.IOException;
-import java.io.OutputStream;
-
 /**
  * Abstract MIME field.
  */
@@ -41,11 +38,4 @@ public interface Field {
      */
     String getBody();
 
-    /**
-     * Writes the original raw field bytes to an output stream.
-     * The output is folded, the last CRLF is not included.
-     * @throws IOException
-     */
-    void writeTo(OutputStream out) throws IOException;
-    
 }

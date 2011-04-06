@@ -19,11 +19,24 @@
 
 package org.apache.james.mime4j.stream;
 
+import java.util.BitSet;
+
 import org.apache.james.mime4j.MimeException;
 import org.apache.james.mime4j.io.MaxHeaderLengthLimitException;
 import org.apache.james.mime4j.util.ByteArrayBuffer;
 
 public class DefaultFieldBuilder implements FieldBuilder {
+
+    private static final BitSet FIELD_CHARS = new BitSet();
+    
+    static {
+        for (int i = 0x21; i <= 0x39; i++) {
+            FIELD_CHARS.set(i);
+        }
+        for (int i = 0x3b; i <= 0x7e; i++) {
+            FIELD_CHARS.set(i);
+        }
+    }
 
     private final ByteArrayBuffer buf;
     private final int maxlen;
@@ -59,7 +72,16 @@ public class DefaultFieldBuilder implements FieldBuilder {
             }
         }
         ByteArrayBuffer copy = new ByteArrayBuffer(this.buf.buffer(), len, false);
-        return RawFieldParser.DEFAULT.parseField(copy);
+        RawField field = RawFieldParser.DEFAULT.parseField(copy);
+        String name = field.getName();
+        for (int i = 0; i < name.length(); i++) {
+            char ch = name.charAt(i);
+            if (!FIELD_CHARS.get(ch)) {
+                throw new MimeException("MIME field name contains illegal characters: " 
+                        + field.getName());
+            }
+        }
+        return field;
     }
     
     public ByteArrayBuffer getRaw() {

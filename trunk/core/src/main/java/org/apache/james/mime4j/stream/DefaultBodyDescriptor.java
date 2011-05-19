@@ -31,7 +31,7 @@ import org.apache.james.mime4j.util.MimeUtil;
  * Encapsulates the values of the MIME-specific header fields 
  * (which starts with <code>Content-</code>). 
  */
-public class DefaultBodyDescriptor implements MutableBodyDescriptor {
+class DefaultBodyDescriptor implements MutableBodyDescriptor {
     private static final String US_ASCII = "us-ascii";
 
     private static final String SUB_TYPE_EMAIL = "rfc822";

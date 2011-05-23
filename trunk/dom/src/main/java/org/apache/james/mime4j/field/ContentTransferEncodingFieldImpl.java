@@ -19,6 +19,8 @@
 
 package org.apache.james.mime4j.field;
 
+import java.util.Locale;
+
 import org.apache.james.mime4j.codec.DecodeMonitor;
 import org.apache.james.mime4j.dom.field.ContentTransferEncodingField;
 import org.apache.james.mime4j.stream.FieldParser;
@@ -29,17 +31,31 @@ import org.apache.james.mime4j.util.MimeUtil;
  * Represents a <code>Content-Transfer-Encoding</code> field.
  */
 public class ContentTransferEncodingFieldImpl extends AbstractField implements ContentTransferEncodingField {
+
+    private boolean parsed = false;
     private String encoding;
 
     ContentTransferEncodingFieldImpl(String name, String body, ByteSequence raw, DecodeMonitor monitor) {
         super(name, body, raw, monitor);
-        encoding = body.trim().toLowerCase();
     }
 
+    private void parse() {
+        parsed = true;
+        String body = getBody();
+        if (body != null) {
+            encoding = body.trim().toLowerCase(Locale.US);
+        } else {
+            encoding = null;
+        }
+    }
+    
     /**
      * @see org.apache.james.mime4j.dom.field.ContentTransferEncodingField#getEncoding()
      */
     public String getEncoding() {
+        if (!parsed) {
+            parse();
+        }
         return encoding;
     }
 

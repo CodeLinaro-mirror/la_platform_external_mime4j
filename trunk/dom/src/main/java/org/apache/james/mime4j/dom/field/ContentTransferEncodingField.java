@@ -24,7 +24,7 @@ public interface ContentTransferEncodingField extends ParsedField {
     /**
      * Gets the encoding defined in this field.
      * 
-     * @return the encoding or an empty string if not set.
+     * @return the content ID or <code>null</code> if not set.
      */
     String getEncoding();
 

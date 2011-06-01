@@ -202,12 +202,14 @@ public class ContentDispositionFieldImpl extends AbstractField implements Conten
             return new DateTimeParser(new StringReader(value)).parseAll()
                     .getDate();
         } catch (org.apache.james.mime4j.field.datetime.parser.ParseException e) {
-            monitor.warn("Parsing " + paramName + " '" + value + "': "
-                    + e.getMessage(), "returning null");
+            if (monitor.isListening()) {
+                monitor.warn(paramName + " parameter is invalid: " + value, 
+                        paramName + " parameter is ignored");
+            }
             return null;
-        } catch (org.apache.james.mime4j.field.datetime.parser.TokenMgrError e) {
-            monitor.warn("Parsing " + paramName + " '" + value + "': "
-                    + e.getMessage(), "returning null");
+        } catch (TokenMgrError e) {
+            monitor.warn(paramName + " parameter is invalid: " + value, 
+                    paramName + "parameter is ignored");
             return null;
         }
     }

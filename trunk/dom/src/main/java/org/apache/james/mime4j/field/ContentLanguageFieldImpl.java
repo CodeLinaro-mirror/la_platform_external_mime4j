@@ -20,6 +20,7 @@
 package org.apache.james.mime4j.field;
 
 import java.io.StringReader;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -45,6 +46,7 @@ public class ContentLanguageFieldImpl extends AbstractField implements ContentLa
 
     private void parse() {
         parsed = true;
+        languages = Collections.<String>emptyList();
         String body = getBody();
         if (body != null) {
             ContentLanguageParser parser = new ContentLanguageParser(new StringReader(body));
@@ -52,10 +54,7 @@ public class ContentLanguageFieldImpl extends AbstractField implements ContentLa
                 languages = parser.parse();
             } catch (ParseException ex) {
                 parseException = ex;
-                languages = Collections.<String>emptyList();
             }
-        } else {
-            languages = Collections.<String>emptyList();
         }
     }
 
@@ -68,7 +67,7 @@ public class ContentLanguageFieldImpl extends AbstractField implements ContentLa
         if (!parsed) {
             parse();
         }
-        return languages;
+        return new ArrayList<String>(languages);
     }
 
     public static final FieldParser<ContentLanguageField> PARSER = new FieldParser<ContentLanguageField>() {

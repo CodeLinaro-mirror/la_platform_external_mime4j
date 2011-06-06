@@ -29,7 +29,7 @@ import org.apache.james.mime4j.stream.Field;
 import org.apache.james.mime4j.stream.FieldParser;
 
 /**
- * Represents a <code>Content-Transfer-Encoding</code> field.
+ * Represents a <code>Content-Location</code> field.
  */
 public class ContentLocationFieldImpl extends AbstractField implements ContentLocationField {
 

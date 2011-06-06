@@ -49,6 +49,7 @@ public class ContentLanguageFieldLenientImpl extends AbstractField implements Co
 
     private void parse() {
         parsed = true;
+        languages = new ArrayList<String>();
         RawField f = getRawField();
         ByteSequence buf = f.getRaw();
         int pos = f.getDelimiterIdx() + 1;
@@ -60,7 +61,6 @@ public class ContentLanguageFieldLenientImpl extends AbstractField implements Co
             buf = ContentUtil.encode(body);
             pos = 0;
         }
-        languages = new ArrayList<String>();
         ParserCursor cursor = new ParserCursor(pos, buf.length());
         for (;;) {
             String token = RawFieldParser.parseToken(buf, cursor, DELIM);

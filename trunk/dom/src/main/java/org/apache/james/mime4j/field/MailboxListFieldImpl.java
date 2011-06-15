@@ -30,7 +30,7 @@ import org.apache.james.mime4j.stream.FieldParser;
 /**
  * Mailbox-list field such as <code>From</code> or <code>Resent-From</code>.
  */
-public class MailboxListFieldImpl extends AbstractField implements org.apache.james.mime4j.dom.field.MailboxListField {
+public class MailboxListFieldImpl extends AbstractField implements MailboxListField {
     private boolean parsed = false;
 
     private MailboxList mailboxList;

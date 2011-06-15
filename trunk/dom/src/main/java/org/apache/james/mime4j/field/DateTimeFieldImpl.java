@@ -33,7 +33,7 @@ import org.apache.james.mime4j.stream.FieldParser;
 /**
  * Date-time field such as <code>Date</code> or <code>Resent-Date</code>.
  */
-public class DateTimeFieldImpl extends AbstractField implements org.apache.james.mime4j.dom.field.DateTimeField {
+public class DateTimeFieldImpl extends AbstractField implements DateTimeField {
     private boolean parsed = false;
 
     private Date date;
